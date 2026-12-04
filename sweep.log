@@ -1,0 +1,28 @@
+t=0.00, torque=[-6.72857732  4.        ], iterations=9
+RESULT 1 False {'time_s': 0.1, 'status': 'Infeasible_Problem_Detected', 'state': [1.5881029328761427, 0.45153892242322013, -0.44707175643053637, 6.229550477372111]} [0.279456174919192, 0.06541878210965965, 0.5995777729753888, 1.045970391337135] 0.826729446367886 6.245572216020321
+t=0.00, torque=[-6.48636448  4.        ], iterations=13
+RESULT 2 False {'time_s': 0.1, 'status': 'Infeasible_Problem_Detected', 'state': [1.5956534186174727, 0.4036584162853605, -0.25983448523572067, 4.523235701701189]} [0.27909265872874456, 0.07981223827706582, 0.5995626918425427, 1.054637333811278] 0.8361224420345204 4.5306925709941925
+t=0.00, torque=[-7.          3.46321009], iterations=48
+RESULT 3 False {'time_s': 0.05, 'status': 'Infeasible_Problem_Detected', 'state': [1.6132068018718992, 0.13757017905132163, -0.29088307535901725, 5.501945849342453]} [0.2783303879344231, 0.18929584864500953, 0.5995302072076597, 1.0914739833391462] 0.8859131283780212 5.5096298507818995
+RESULT 4 False {'time_s': 0.0, 'status': 'Infeasible_Problem_Detected', 'state': [1.5707963267948966, 0.0, 2.0, 0.0]} [0.30000000000000004, 0.30000000000000004, 0.6, 1.1] 0.9204890004774636 2.0
+RESULT 5 False {'time_s': 0.0, 'status': 'Infeasible_Problem_Detected', 'state': [1.5707963267948966, 0.0, 2.0, 0.0]} [0.30000000000000004, 0.30000000000000004, 0.6, 1.1] 0.9204890004774636 2.0
+t=0.00, torque=[-7.          0.92024475], iterations=70
+t=1.00, torque=[ 0.23719575 -2.84101769], iterations=13
+t=2.00, torque=[-0.75842023 -1.67474375], iterations=5
+t=3.00, torque=[-0.74608103 -1.6159456 ], iterations=5
+RESULT 6 True None [0.1973647630962386, 0.0009906223795794755, 0.5578169402240383, 0.2200087643183388] 1.0362403799571925e-05 6.8690767278565e-05
+/mnt/data/q10_horizon/plotting.py:23: UserWarning: constrained_layout not applied because axes sizes collapsed to zero.  Try making figure larger or Axes decorations smaller.
+  fig.suptitle(f'Q9 — Nonlinear MPC: N={m["N"]}, horizon={m["horizon_s"]:.2f} s',fontsize=14,fontweight='bold'); fig.savefig(path,dpi=240,bbox_inches='tight')
+/mnt/data/q10_horizon/replay.py:9: UserWarning: loadtxt: input contained no data: "/mnt/data/q10_horizon/results/N04/torques.csv"
+  folder=Path(folder); a=np.loadtxt(folder/'trajectory.csv',delimiter=',',skiprows=1); u=np.loadtxt(folder/'torques.csv',delimiter=',',skiprows=1,ndmin=2); m=json.loads((folder/'metrics.json').read_text()); return SimpleNamespace(t=a[:,0],x=a[:,1:5],tc=u[:,0],u=u[:,1:3],metrics=m,events=m.get('first_boundary_crossing_s',{}),controller=SimpleNamespace(qref=target_pose()))
+Traceback (most recent call last):
+  File "/mnt/data/q10_horizon/run_q10.py", line 55, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "/mnt/data/q10_horizon/run_q10.py", line 51, in main
+    out=root/f'N{m["N"]:02}'; plot_run(load(out),out/'q10.png',args.show and m==rows[-1])
+                                       ~~~~^^^^^
+  File "/mnt/data/q10_horizon/replay.py", line 9, in load
+    folder=Path(folder); a=np.loadtxt(folder/'trajectory.csv',delimiter=',',skiprows=1); u=np.loadtxt(folder/'torques.csv',delimiter=',',skiprows=1,ndmin=2); m=json.loads((folder/'metrics.json').read_text()); return SimpleNamespace(t=a[:,0],x=a[:,1:5],tc=u[:,0],u=u[:,1:3],metrics=m,events=m.get('first_boundary_crossing_s',{}),controller=SimpleNamespace(qref=target_pose()))
+                                                                                                                                                                                                                                          ~^^^^^
+IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
